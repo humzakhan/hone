@@ -2,18 +2,39 @@
 
 A framework for hardening project specifications through adversarial critique loops. Find the holes in your design before they become expensive to fix.
 
+## What Makes This Different
+
+There are many projects that implement critique loops. Hone introduces something they don't: **state**.
+
+Your project is either **STABLE** or it isn't. There is no middle ground. The loop runs until the Critic finds zero blocking issues — only then does the spec reach STABLE and implementation can begin. If the loop can't converge after 10 cycles, it declares **IMPASSE** and surfaces the unresolved issues for human judgment.
+
+This isn't a "run it once and feel good" review. It's a convergence loop with a defined termination condition. Fixes create new surface area. The Critic reviews again. The loop only stops when there's nothing left to find — or when it proves the design has problems that need a human.
+
+```
+         ┌─────────────────────────────────────────┐
+         │                                         │
+         ▼                                         │
+    ┌─────────┐     ┌──────────┐     VALID issues? │
+    │  CRITIC  │────▶│ DEFENDER │─── YES ───────────┘
+    │ find holes│    │ fix or   │
+    └─────────┘     │ accept   │─── NO ──▶ STABLE
+                    └──────────┘
+                         │
+                    10 cycles? ──▶ IMPASSE
+```
+
 ## The Problem
 
 Most projects fail because of bad specification, not bad execution. Assumptions are wrong. Failure modes are never considered. Phase ordering creates hidden dependencies. By the time you discover these problems during implementation, fixing them costs 10x what it would have cost to find them upfront.
 
 ## How It Works
 
-Hone runs the **RALPH loop** — a disciplined process that separates critique from defense into distinct roles, then runs them in cycles until all blocking issues are resolved.
+Hone runs the **RALPH loop** — a disciplined process that separates critique from defense into distinct roles, then runs them in cycles until the spec converges to STABLE.
 
 ```
 R — Research      Define the problem. Write the thesis. Ground every claim.
 A — Architect     Design the solution. Write architecture + implementation plan.
-L — Loop          Run critique/defender cycles until zero blocking issues remain.
+L — Loop          Run critique/defender cycles until STABLE.
 P — Polish        Finalize all documents. Update agent instructions.
 H — Harden        Lock the spec. Begin implementation only after this point.
 ```
@@ -62,7 +83,10 @@ Each cycle has two phases:
 - **INVALID** — Already handled. Cite exactly where.
 - **TRADE-OFF** — Real limitation, accepted given constraints. Log it.
 
-The loop continues if any VALID issues were found (fixes create new surface area). It stops when the Critic finds zero blocking issues (**STABLE**) or after 10 cycles (**IMPASSE**).
+Every VALID fix changes the documents — which means new surface area for the Critic to review. The loop continues until one of two terminal states:
+
+- **STABLE** — The Critic finds zero blocking issues. Every surviving decision is either demonstrably sound or explicitly logged as an accepted trade-off. Implementation can begin.
+- **IMPASSE** — 10 cycles without convergence. The design has problems that require human judgment before the loop can close.
 
 ## The Six Critique Areas
 
