@@ -4,11 +4,11 @@ A framework for hardening project specifications through adversarial critique lo
 
 ## What Makes This Different
 
-There are many projects that implement critique loops. Hone introduces something they don't: **state**.
+Critique loops are a great idea — Hone builds on that idea by adding **state**.
 
-Your project is either **STABLE** or it isn't. There is no middle ground. The loop runs until the Critic finds zero blocking issues — only then does the spec reach STABLE and implementation can begin. If the loop can't converge after 10 cycles, it declares **IMPASSE** and surfaces the unresolved issues for human judgment.
+Your project is either **STABLE** or it isn't. The loop runs until the Critic finds zero blocking issues — only then does the spec reach STABLE and implementation can begin. If the loop can't converge after 10 cycles, it declares **IMPASSE** and surfaces the unresolved issues for human judgment.
 
-This isn't a "run it once and feel good" review. It's a convergence loop with a defined termination condition. Fixes create new surface area. The Critic reviews again. The loop only stops when there's nothing left to find — or when it proves the design has problems that need a human.
+It's a convergence loop with a defined termination condition. Fixes create new surface area. The Critic reviews again. The loop only stops when there's nothing left to find — or when it proves the design needs a human.
 
 ```
          ┌─────────────────────────────────────────┐
@@ -25,7 +25,7 @@ This isn't a "run it once and feel good" review. It's a convergence loop with a 
 
 ## The Problem
 
-Most projects fail because of bad specification, not bad execution. Assumptions are wrong. Failure modes are never considered. Phase ordering creates hidden dependencies. By the time you discover these problems during implementation, fixing them costs 10x what it would have cost to find them upfront.
+Specifications tend to hide their weaknesses. Assumptions go untested. Failure modes go unconsidered. Phase ordering creates hidden dependencies. By the time these problems surface during implementation, fixing them costs 10x what it would have cost to catch them upfront.
 
 ## How It Works
 
@@ -39,7 +39,7 @@ P — Polish        Finalize all documents. Update agent instructions.
 H — Harden        Lock the spec. Begin implementation only after this point.
 ```
 
-The key insight: critique and defense are most honest when separated. A person generating objections while simultaneously defending against them will suppress the strongest objections. Hone forces that separation.
+The key insight: critique and defense work best when separated. When the same person generates objections and defends against them, the strongest objections tend to get suppressed. Hone keeps these roles apart so both sides can do their best work.
 
 ## Quick Start
 
@@ -76,7 +76,7 @@ Copy the prompts from `prompts/` and paste them into any LLM session. The prompt
 
 Each cycle has two phases:
 
-**Phase A — Critic:** Reads all documents and produces a numbered list of blocking issues. Each issue must be specific, falsifiable, and cite the exact document section. No suggestions. No praise. Just holes.
+**Phase A — Critic:** Reads all documents and produces a numbered list of blocking issues. Each issue must be specific, falsifiable, and cite the exact document section. The focus is purely on finding gaps — no suggestions, no praise.
 
 **Phase B — Defender:** Responds to every issue with one of three verdicts:
 - **VALID** — The issue is real. Fix the documents now.
@@ -85,8 +85,8 @@ Each cycle has two phases:
 
 Every VALID fix changes the documents — which means new surface area for the Critic to review. The loop continues until one of two terminal states:
 
-- **STABLE** — The Critic finds zero blocking issues. Every surviving decision is either demonstrably sound or explicitly logged as an accepted trade-off. Implementation can begin.
-- **IMPASSE** — 10 cycles without convergence. The design has problems that require human judgment before the loop can close.
+- **STABLE** — The Critic finds zero blocking issues. Every surviving decision is either demonstrably sound or explicitly logged as an accepted trade-off. You're ready to build.
+- **IMPASSE** — 10 cycles without convergence. The design has open questions that would benefit from human judgment before moving forward.
 
 ## The Six Critique Areas
 
@@ -114,7 +114,7 @@ Every critique covers these areas, calibrated to your project's specific claims:
 
 ## Why Calibration Matters
 
-Generic critique prompts find generic problems. Calibrated ones find *your* problems.
+Generic critique prompts find generic problems. Calibrated ones find the problems that matter to *your* project.
 
 **Generic:** "What technical assumptions might be wrong?"
 
@@ -147,7 +147,7 @@ hone/
 
 ## Origin
 
-Hone was extracted from building [Jay](https://github.com/humzakhan/jay), a self-hosted personal finance agent. Every part of this framework was built by doing it once for a real project and then generalizing it.
+Hone grew out of building [Jay](https://github.com/humzakhan/jay), a self-hosted personal finance agent. Every part of this framework was shaped by real usage first, then generalized into something reusable.
 
 ## License
 
