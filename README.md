@@ -1,5 +1,7 @@
 # Hone
 
+**v1.0.0** · Initial Release
+
 A framework for hardening project specifications through adversarial critique loops. Find the holes in your design before they become expensive to fix.
 
 ## What Makes This Different
@@ -148,6 +150,12 @@ hone/
 ## Origin
 
 Hone grew out of building [Jay](https://github.com/humzakhan/jay), a self-hosted personal finance agent. Every part of this framework was shaped by real usage first, then generalized into something reusable.
+
+## Version History
+
+| Version | Date | Notes |
+|---------|------|-------|
+| **v1.0.0** | 2026-03-22 | Initial release — RALPH loop, calibrated critique prompts, Claude Code slash commands, templates, and full framework reference. |
 
 ## License
 
